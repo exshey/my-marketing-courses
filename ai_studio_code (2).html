@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Tracker // Portfolio Hub — 2 курс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-main: #fff5f8;
+      --bg-soft: #fdf2f6;
+      --card-bg: #ffffff;
+      --card-pink: #fce7f3;
+      --card-done: #fff0f6;
+      --border-soft: #fbcfe8;
+      --border-accent: #f9a8d4;
+      --accent: #ec4899;
+      --accent-deep: #db2777;
+      --heading: #831843;
+      --text-main: #374151;
+      --text-muted: #9d174d;
+      --text-subtle: #6b7280;
+      --shadow-sm: 0 4px 14px rgba(219, 39, 119, 0.06);
+      --shadow-md: 0 10px 28px rgba(219, 39, 119, 0.1);
+      --shadow-lg: 0 20px 45px rgba(131, 24, 67, 0.16);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(251, 207, 232, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(252, 231, 243, 0.85) 0%, transparent 40%);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header & Progress Panel */
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249, 168, 212, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      background: var(--card-pink);
+      border: 1px solid var(--border-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-subtle);
+      font-size: 0.96rem;
+      max-width: 650px;
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-accent);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-reset:hover {
+      background: var(--card-pink);
+      border-color: var(--accent);
+      color: var(--heading);
+      transform: translateY(-1px);
+    }
+
+    /* Progress Box */
+    .progress-panel {
+      background: linear-gradient(135deg, #fff8fb 0%, #fdf2f8 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-count {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .progress-count span {
+      color: var(--accent-deep);
+    }
+
+    .progress-percent {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent-deep);
+      line-height: 1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-deep) 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-stat {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mini-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .mini-stat-num {
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mini-bar {
+      height: 5px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Tabs */
+    .tabs-wrapper {
+      margin-bottom: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 4px;
+    }
+
+    .tabs-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 10px;
+      min-width: 100%;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-soft);
+      color: var(--heading);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      border-color: var(--accent-deep);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.24);
+    }
+
+    .tab-btn.notes-tab:not(.active) {
+      border-color: var(--border-accent);
+      background: #fff9fb;
+      color: var(--text-muted);
+    }
+
+    .tab-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card-pink);
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* Grid & Course Cards */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .course-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+      animation: fadeSlideUp 0.28s ease both;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-accent);
+    }
+
+    .course-card.completed {
+      background: var(--card-done);
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .category-pill {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--card-pink);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .note-indicator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+      background: #ffffff;
+      border: 1px solid var(--border-accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-accent);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .check-btn:hover {
+      background: var(--card-pink);
+      border-color: var(--accent);
+    }
+
+    .check-box {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      line-height: 1;
+      transition: var(--transition);
+    }
+
+    .course-card.completed .check-btn {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
+      color: #ffffff;
+    }
+
+    .course-card.completed .check-box {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--accent-deep);
+    }
+
+    .provider-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .provider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .course-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .course-desc {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(251, 207, 232, 0.7);
+    }
+
+    .btn-details,
+    .btn-note-card {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--card-pink);
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-details:hover,
+    .btn-note-card:hover {
+      background: #fbcfe8;
+      border-color: var(--border-accent);
+    }
+
+    .btn-note-card {
+      background: #fff9fb;
+      border-color: var(--border-accent);
+      color: var(--text-muted);
+    }
+
+    .btn-note-card.has-note {
+      background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+      border-color: var(--accent);
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .btn-link {
+      grid-column: 1 / -1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-deep);
+      background: #ffffff;
+      color: var(--accent-deep);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .btn-link:hover {
+      background: var(--accent-deep);
+      color: #ffffff;
+    }
+
+    /* Notes Hub View */
+    .notes-hub {
+      margin-bottom: 32px;
+      animation: fadeSlideUp 0.28s ease both;
+    }
+
+    .notes-toolbar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .notes-search-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #fffafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.14);
+      background: #ffffff;
+    }
+
+    .notes-filter-pills {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .filter-pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .filter-pill-btn.active {
+      background: var(--accent-deep);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.2);
+    }
+
+    .export-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-export {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-accent);
+      background: var(--card-pink);
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-export:hover {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
+      color: #ffffff;
+    }
+
+    .btn-export.secondary {
+      background: #ffffff;
+      color: var(--accent-deep);
+    }
+
+    .btn-export.secondary:hover {
+      background: var(--accent-deep);
+      color: #ffffff;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .note-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff8fb 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+      animation: fadeSlideUp 0.25s ease both;
+    }
+
+    .note-card.is-empty-slot {
+      background: #ffffff;
+      border-color: var(--border-soft);
+      border-style: dashed;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .note-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .note-date {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+
+    .note-preview {
+      font-size: 0.89rem;
+      color: var(--text-main);
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      background: rgba(252, 231, 243, 0.42);
+      border: 1px solid rgba(251, 207, 232, 0.7);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-top: 8px;
+    }
+
+    .note-preview.empty-preview {
+      background: var(--bg-main);
+      color: var(--text-subtle);
+      font-style: italic;
+      border-style: dashed;
+    }
+
+    .note-case-chip {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--heading);
+      background: var(--card-pink);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 11px;
+      word-break: break-word;
+    }
+
+    .note-case-chip strong {
+      color: var(--accent-deep);
+    }
+
+    .note-card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(251, 207, 232, 0.7);
+    }
+
+    .btn-edit-note {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-deep);
+      background: var(--accent-deep);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-edit-note:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-clear-note {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-clear-note:hover:not(:disabled) {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .btn-clear-note:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
+      border: 1px dashed var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--card-pink);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-deep);
+      font-size: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .empty-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    .empty-desc {
+      color: var(--text-subtle);
+      font-size: 0.92rem;
+      max-width: 460px;
+      margin: 0 auto 20px;
+    }
+
+    .empty-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-empty-primary {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-deep);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-empty-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn-empty-secondary {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-accent);
+      background: #ffffff;
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-empty-secondary:hover {
+      background: var(--card-pink);
+    }
+
+    /* Portfolio Tips Footer Block */
+    .tips-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fce7f3 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tips-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tips-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-deep);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .tips-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tip-item {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .tip-item strong {
+      display: block;
+      color: var(--heading);
+      margin-bottom: 3px;
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(131, 24, 67, 0.28);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      max-width: 660px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--heading);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--card-pink);
+      border-color: var(--accent);
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-right: 40px;
+    }
+
+    .modal-provider {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .modal-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .modal-desc {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .modal-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .topics-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .topics-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .topics-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .portfolio-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-deep);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .portfolio-box p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Built-in Note Editor inside Modal */
+    .note-editor-box {
+      background: linear-gradient(180deg, #fff9fc 0%, #fdf2f8 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .note-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .save-status {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .template-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .template-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-accent);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .template-chip:hover {
+      background: var(--card-pink);
+      border-color: var(--accent);
+      color: var(--heading);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 128px;
+      resize: vertical;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-textarea:focus,
+    .case-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.14);
+    }
+
+    .case-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .case-input {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-deep);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-toggle-modal {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-accent);
+      background: var(--card-pink);
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-toggle-modal.is-done {
+      background: var(--heading);
+      border-color: var(--heading);
+      color: #ffffff;
+    }
+
+    /* Confirm Modal */
+    .confirm-dialog {
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .confirm-checkbox-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      font-size: 0.83rem;
+      color: var(--heading);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .confirm-checkbox-wrap input {
+      accent-color: var(--accent-deep);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-deep);
+      background: var(--accent-deep);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--heading);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 1100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 16px 14px 48px;
+      }
+      .hero-card {
+        padding: 20px 18px;
+      }
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-dialog {
+        padding: 20px 18px;
+      }
+      .notes-toolbar {
+        padding: 14px;
+      }
+      .toast {
+        left: 16px;
+        right: 16px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Шапка и трекер общего прогресса -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Marketing Tracker // Portfolio Hub</div>
+          <h1>МОЙ МАРКЕТИНГ-ТРЕКЕР // 2 КУРС</h1>
+          <p class="hero-subtitle">
+            Личная база бесплатных курсов и конспектов для прокачки навыков, первых сертификатов и сильного портфолио маркетолога.
+          </p>
+        </div>
+        <button type="button" class="btn-reset" id="resetBtn">
+          <span>↺</span> Сбросить прогресс
+        </button>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-header">
+          <div class="progress-count tabular">
+            Пройдено <span id="completedCount">0</span> из <span id="totalCount">18</span> курсов
+          </div>
+          <div class="progress-percent tabular" id="progressPercent">0%</div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="mini-stats" id="miniStats"></div>
+      </div>
+    </header>
+
+    <!-- Вкладки по направлениям + «Мои конспекты» -->
+    <nav class="tabs-wrapper" aria-label="Разделы трекера">
+      <div class="tabs" id="tabsContainer"></div>
+    </nav>
+
+    <!-- Основной контент (курсы или раздел конспектов) -->
+    <main>
+      <section class="courses-grid" id="coursesGrid" aria-live="polite"></section>
+      <section class="notes-hub" id="notesHub" style="display: none;" aria-live="polite"></section>
+
+      <!-- Мини-блок подсказок для портфолио -->
+      <aside class="tips-card">
+        <div class="tips-header">
+          <div class="tips-icon">✦</div>
+          <h2 class="tips-title">Мини-чек-лист для портфолио после каждого курса</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <strong>1. Короткий вывод (3–5 тезисов)</strong>
+            Зафиксируй главные фреймворки и термины в конспекте своими словами — это пригодится на собеседованиях и стажировках.
+          </div>
+          <div class="tip-item">
+            <strong>2. Мини-кейс или учебный разбор</strong>
+            Примени знания к реальному бренду или локальному проекту: сделай аудит, контент-план или медиаплан на 1 страницу.
+          </div>
+          <div class="tip-item">
+            <strong>3. Упаковка и экспорт в портфолио</strong>
+            Выгрузи свои конспекты в .md / .txt, приложи сертификат и добавь в резюме или Notion студентки 2 курса.
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Модальное окно подробностей и редактора конспекта -->
+  <div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">×</button>
+      <div class="modal-meta">
+        <span class="category-pill" id="modalCategory"></span>
+        <span class="modal-provider" id="modalProvider"></span>
+      </div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-section-title">Ключевые темы</div>
+      <ul class="topics-list" id="modalTopics"></ul>
+
+      <div class="portfolio-box">
+        <div class="modal-section-title">Идея для портфолио на 2 курсе</div>
+        <p id="modalPortfolio"></p>
+      </div>
+
+      <!-- Встроенный редактор конспекта курса -->
+      <div class="note-editor-box" id="modalNoteSection">
+        <div class="note-editor-header">
+          <div class="modal-section-title" style="margin-bottom: 0;">Конспект курса</div>
+          <span class="save-status" id="saveStatus">Сохранено автоматически ✓</span>
+        </div>
+
+        <div class="template-chips" aria-label="Быстрые шаблоны структуры">
+          <button type="button" class="template-chip" data-template="insights">+ Главные инсайты</button>
+          <button type="button" class="template-chip" data-template="terms">+ Термины</button>
+          <button type="button" class="template-chip" data-template="portfolio">+ Вывод для портфолио</button>
+        </div>
+
+        <textarea
+          id="modalNote"
+          class="note-textarea"
+          placeholder="Запиши сюда главные инсайты, термины, формулы или идеи для кейса в портфолио..."
+        ></textarea>
+
+        <label class="case-label" for="modalCaseInput">Идея / ссылка на кейс для портфолио (опционально)</label>
+        <input
+          type="text"
+          id="modalCaseInput"
+          class="case-input"
+          placeholder="Например: мини-аудит локальной кофейни или ссылка на документ в Notion / Google Docs..."
+        />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-toggle-modal" id="modalToggleBtn"></button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="modalLink">
+          На сайт курса ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Универсальное модальное окно подтверждения (сброс прогресса или очистка конспекта) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog confirm-dialog">
+      <h2 class="modal-title" id="confirmTitle" style="margin-bottom: 8px;"></h2>
+      <p id="confirmDesc" style="font-size: 0.92rem; color: var(--text-subtle);"></p>
+      <label class="confirm-checkbox-wrap" id="confirmCheckboxWrap" style="display: none;">
+        <input type="checkbox" id="confirmAlsoDeleteNotes" />
+        <span>Также удалить все написанные конспекты (необратимо)</span>
+      </label>
+      <div class="confirm-actions">
+        <button type="button" class="btn-cancel" id="cancelConfirmBtn">Отмена</button>
+        <button type="button" class="btn-danger" id="acceptConfirmBtn">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const COURSES = [
+      {
+        id: 1,
+        title: "Digital Marketing Certification Course",
+        provider: "HubSpot Academy",
+        category: "Стратегия и основы",
+        url: "https://academy.hubspot.com/courses/digital-marketing",
+        shortDesc: "Комплексный курс по основам digital-маркетинга, inbound-методологии, SEO, контенту и рекламе.",
+        fullDesc: "Флагманская бесплатная сертификация от HubSpot Academy, которая выстраивает целостную систему знаний в интернет-маркетинге: от привлечения трафика до удержания клиентов и анализа воронки.",
+        topics: [
+          "Inbound-маркетинг и путь клиента (Customer Journey)",
+          "Основы SEO-оптимизации и контент-стратегии",
+          "Продвижение в соцсетях, email-маркетинг и платная реклама",
+          "Измерение эффективности и базовые метрики"
+        ],
+        portfolioIdea: "Собери одностраничную digital-стратегию для вымышленного или локального бренда (например, кофейни или шоурума): цели, ЦА, каналы привлечения и воронка продаж."
+      },
+      {
+        id: 2,
+        title: "Fundamentals of Digital Marketing and E-commerce",
+        provider: "Google / Coursera",
+        category: "Стратегия и основы",
+        url: "https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce",
+        shortDesc: "Введение в современный digital-маркетинг и электронную коммерцию от специалистов Google.",
+        fullDesc: "Практико-ориентированная программа о том, как устроены онлайн-продажи, привлечение аудитории, воронки конверсии и удержание покупателей в e-commerce.",
+        topics: [
+          "Основы профессии digital-маркетолога и e-commerce-аналитика",
+          "Маркетинговая воронка (Awareness → Consideration → Conversion → Loyalty)",
+          "Позиционирование бренда и ценностное предложение",
+          "Роль аналитики в принятии маркетинговых решений"
+        ],
+        portfolioIdea: "Сделай разбор карточки товара и пути покупателя в популярном интернет-магазине с 5–7 конкретными рекомендациями по росту конверсии."
+      },
+      {
+        id: 3,
+        title: "Fundamentals of Sales and Marketing",
+        provider: "Goldman Sachs 10,000 Women / Coursera",
+        category: "Стратегия и основы",
+        url: "https://www.coursera.org/learn/goldman-sachs-sales-marketing",
+        shortDesc: "Связка маркетинга и продаж: как понимать клиента, формировать УТП и выстраивать рост бизнеса.",
+        fullDesc: "Бизнес-ориентированный курс, который помогает будущему маркетологу говорить с предпринимателями на одном языке — через выручку, сегментацию клиентов и каналы продаж.",
+        topics: [
+          "Сегментация аудитории и портрет идеального клиента",
+          "Разработка уникального торгового предложения (УТП)",
+          "Каналы дистрибуции и процесс продаж",
+          "Планирование маркетинговых активностей под бизнес-цели"
+        ],
+        portfolioIdea: "Подготовь мини-документ с анализом 3 конкурентов для малого бизнеса: сравни их УТП, ценовое позиционирование и каналы привлечения."
+      },
+      {
+        id: 4,
+        title: "Digital Marketing 101",
+        provider: "Simplilearn",
+        category: "Стратегия и основы",
+        url: "https://www.simplilearn.com/free-digital-marketing-basics-course-online",
+        shortDesc: "Быстрый старт в digital: обзор ключевых инструментов, терминов и каналов продвижения.",
+        fullDesc: "Лаконичный вводный курс, идеально подходящий для систематизации базовых понятий интернет-маркетинга и понимания того, как разные каналы дополняют друг друга.",
+        topics: [
+          "Традиционный vs цифровой маркетинг",
+          "Обзор SEO, PPC, SMM и email-рассылок",
+          "Базовые KPI и метрики охвата/вовлечённости",
+          "Выбор каналов под задачи бренда"
+        ],
+        portfolioIdea: "Составь глоссарий и визуальную карту digital-каналов для учебного проекта с объяснением, на каком этапе воронки работает каждый инструмент."
+      },
+      {
+        id: 5,
+        title: "Introduction to Digital Marketing Fundamentals Course",
+        provider: "Simplilearn",
+        category: "Стратегия и основы",
+        url: "https://www.simplilearn.com/digital-marketing-fundamentals-free-course-skillup",
+        shortDesc: "Фундаментальные принципы онлайн-продвижения, работы с трафиком и создания маркетинговой базы.",
+        fullDesc: "Курс закрепляет базовое понимание digital-экосистемы: как строится присутствие бренда в сети, как привлекается органический и платный трафик и как оценивать результат.",
+        topics: [
+          "Экосистема онлайн-маркетинга",
+          "Привлечение и удержание внимания пользователя",
+          "Основы поискового и социального продвижения",
+          "Анализ эффективности кампаний"
+        ],
+        portfolioIdea: "Проведи базовый аудит онлайн-присутствия одного студенческого или локального проекта (сайт + соцсети) и оформи в виде краткого чек-листа."
+      },
+      {
+        id: 6,
+        title: "Digital Marketing Strategy",
+        provider: "Simplilearn",
+        category: "Стратегия и основы",
+        url: "https://www.simplilearn.com/free-digital-marketing-strategy-course-online",
+        shortDesc: "Пошаговый подход к разработке маркетинговой стратегии: цели, бюджет, каналы и контроль KPI.",
+        fullDesc: "Практический курс о том, как переходить от хаотичных публикаций к системной стратегии с измеримыми целями, распределением ресурсов и анализом рисков.",
+        topics: [
+          "Постановка целей по SMART и выбор KPI",
+          "Анализ рынка и конкурентной среды",
+          "Планирование микса каналов и распределение бюджета",
+          "Оценка ROI и корректировка стратегии"
+        ],
+        portfolioIdea: "Разработай презентацию на 6–8 слайдов «Digital-стратегия запуска нового продукта» с целями, этапами запуска и таблицей KPI."
+      },
+      {
+        id: 7,
+        title: "Marketing in the 21st Century",
+        provider: "OpenLearn (The Open University)",
+        category: "Стратегия и основы",
+        url: "https://www.open.edu/openlearn/",
+        shortDesc: "Академический взгляд на эволюцию маркетинга, этику, поведение потребителей и цифровую трансформацию.",
+        fullDesc: "Университетский курс от Open University, который отлично дополняет вузовскую программу 2 курса: соединяет классическую теорию маркетинга с современными реалиями.",
+        topics: [
+          "Как изменился маркетинг в цифровую эпоху",
+          "Поведение современного потребителя и лояльность",
+          "Роль бренда, ценностей и этики в коммуникациях",
+          "Адаптация компаний к новым технологическим трендам"
+        ],
+        portfolioIdea: "Напиши короткую аналитическую заметку-эссе с разбором успешного ребрендинга или этичной маркетинговой кампании последних лет."
+      },
+      {
+        id: 8,
+        title: "Content Marketing Certification",
+        provider: "HubSpot Academy",
+        category: "SEO, контент и соцсети",
+        url: "https://academy.hubspot.com/courses/content-marketing",
+        shortDesc: "Системное создание контента: сторителлинг, контент-планирование, дистрибуция и аналитика.",
+        fullDesc: "Один из самых востребованных курсов по контент-маркетингу. Учит не просто писать тексты, а выстраивать контент-систему, которая приводит органический трафик и лиды.",
+        topics: [
+          "Долгосрочное контент-планирование и контент-воронка",
+          "Сторителлинг и создание идей под запросы аудитории",
+          "Переупаковка контента (repurposing) под разные форматы",
+          "Оценка эффективности статей и публикаций"
+        ],
+        portfolioIdea: "Составь контент-план на 1 месяц для блога или Telegram-канала бренда с рубрикатором, форматами и целью для каждого поста."
+      },
+      {
+        id: 9,
+        title: "Social Media Marketing Certification",
+        provider: "HubSpot Academy",
+        category: "SEO, контент и соцсети",
+        url: "https://academy.hubspot.com/courses/social-media-marketing",
+        shortDesc: "Стратегия продвижения в соцсетях: работа с комьюнити, инфлюенсерами, контентом и метриками SMM.",
+        fullDesc: "Курс охватывает полный цикл работы SMM-специалиста: от мониторинга упоминаний и формирования Tone of Voice до расчёта вовлечённости и ROI соцсетей.",
+        topics: [
+          "Разработка SMM-стратегии и Tone of Voice бренда",
+          "Social listening и работа с обратной связью",
+          "Сотрудничество с инфлюенсерами и UGC-контент",
+          "Ключевые SMM-метрики (ER, охват, кликабельность)"
+        ],
+        portfolioIdea: "Проведи SMM-аудит двух конкурирующих аккаунтов в одной нише и сформулируй 5 идей по улучшению визуала и вовлечения."
+      },
+      {
+        id: 10,
+        title: "Getting Started with Semrush",
+        provider: "Semrush Academy",
+        category: "SEO, контент и соцсети",
+        url: "https://www.semrush.com/academy/",
+        shortDesc: "Знакомство с платформой Semrush: анализ конкурентов, поиск ключевых слов и базовый SEO-аудит.",
+        fullDesc: "Курс помогает освоить один из главных профессиональных инструментов SEO- и контент-маркетологов для исследования рынка, семантики и трафика конкурентов.",
+        topics: [
+          "Исследование доменов и источников трафика конкурентов",
+          "Сбор и кластеризация ключевых слов (Keyword Magic Tool)",
+          "Поиск технических и контентных точек роста сайта",
+          "Отслеживание позиций в поиске"
+        ],
+        portfolioIdea: "Собери мини-семантическое ядро (20–30 ключевых запросов) и краткий SEO-отчёт по сайту из интересной тебе индустрии."
+      },
+      {
+        id: 11,
+        title: "Getting Started with Semrush for Agencies",
+        provider: "Semrush Academy",
+        category: "SEO, контент и соцсети",
+        url: "https://www.semrush.com/academy/",
+        shortDesc: "Как использовать аналитику Semrush для клиентских проектов, питчей и регулярной отчётности.",
+        fullDesc: "Отличный курс, чтобы понять логику работы маркетинговых агентств: как быстро проанализировать проект потенциального клиента и показать точки роста.",
+        topics: [
+          "Быстрый предпроектный аудит сайта клиента",
+          "Сравнение видимости клиента и прямых конкурентов",
+          "Автоматизация отчётов для заказчиков",
+          "Организация процессов в агентской команде"
+        ],
+        portfolioIdea: "Оформи шаблон «Экспресс-аудит для клиента за 30 минут» в виде PDF-презентации на 4–5 слайдов для откликов на стажировки."
+      },
+      {
+        id: 12,
+        title: "YouTube and Video Marketing",
+        provider: "Simplilearn",
+        category: "SEO, контент и соцсети",
+        url: "https://www.simplilearn.com/free-youtube-video-marketing-course-online",
+        shortDesc: "Продвижение брендов через видеоконтент: оптимизация YouTube-канала, удержание и видеореклама.",
+        fullDesc: "Видео — главный формат вовлечения. Курс разбирает, как создавать ролики под алгоритмы YouTube, оформлять обложки и описания для поиска и анализировать удержание аудитории.",
+        topics: [
+          "Настройка и брендирование YouTube-канала",
+          "YouTube SEO: заголовки, теги, описания и CTR обложек",
+          "Сценарии удержания внимания и форматы Shorts/длинных видео",
+          "Базовая аналитика канала и монетизация/трафик"
+        ],
+        portfolioIdea: "Подготовь концепцию YouTube/Reels-рубрики для бренда: 5 тем роликов с кликабельными заголовками, хуками первых 3 секунд и призывом к действию."
+      },
+      {
+        id: 13,
+        title: "Facebook Marketing & Advertising",
+        provider: "Simplilearn",
+        category: "SEO, контент и соцсети",
+        url: "https://www.simplilearn.com/free-facebook-marketing-course-online",
+        shortDesc: "Основы таргетированной рекламы и продвижения страниц в экосистеме соцсетей: аудитории, креативы, бюджет.",
+        fullDesc: "Курс знакомит с логикой работы рекламного кабинета, настройкой таргетинга по интересам и поведению, A/B-тестированием креативов и анализом стоимости клика/лида.",
+        topics: [
+          "Структура рекламных кампаний (Campaign → Ad Set → Ad)",
+          "Подбор целевых аудиторий и ретаргетинг",
+          "Создание продающих объявлений и визуалов",
+          "Анализ метрик CTR, CPC, CPM и оптимизация"
+        ],
+        portfolioIdea: "Спроектируй макет рекламной кампании для локального мероприятия или курса: 3 сегмента аудитории и 3 варианта рекламного текста + визуала."
+      },
+      {
+        id: 14,
+        title: "Google Analytics",
+        provider: "Google Skillshop",
+        category: "Аналитика, реклама и AI",
+        url: "https://skillshop.withgoogle.com/",
+        shortDesc: "Официальное обучение Google Analytics 4 (GA4): события, источники трафика, конверсии и отчёты.",
+        fullDesc: "Ключевой навык для любого маркетолога: умение читать веб-аналитику. Курс учит понимать, откуда приходят пользователи, как они ведут себя на сайте и какие каналы приносят заявки.",
+        topics: [
+          "Модель данных Google Analytics 4 (события и параметры)",
+          "Настройка целей и ключевых событий (конверсий)",
+          "Анализ отчётов по привлечению трафика и вовлечению",
+          "Построение пользовательских сегментов и отчётов"
+        ],
+        portfolioIdea: "Настрой план отслеживания событий (Tracking Plan) в таблице для типичного лендинга или интернет-магазина — покажет работодателю твоё понимание аналитики."
+      },
+      {
+        id: 15,
+        title: "Google Ads",
+        provider: "Google Skillshop",
+        category: "Аналитика, реклама и AI",
+        url: "https://skillshop.withgoogle.com/",
+        shortDesc: "Официальная программа по контекстной и медийной рекламе Google: поиск, ставки, ключевые слова, качество объявлений.",
+        fullDesc: "Фундаментальный курс по платному поисковому трафику. Помогает разобраться в аукционе рекламы, подборе минус-слов, написании релевантных объявлений и оптимизации бюджета.",
+        topics: [
+          "Поисковые, медийные и видеокампании Google Ads",
+          "Типы соответствия ключевых слов и минус-слова",
+          "Показатель качества (Quality Score) и стратегии ставок",
+          "Анализ эффективности и сокращение нецелевого расхода"
+        ],
+        portfolioIdea: "Собери учебный медиаплан запуска поисковой рекламы: 15 ключевых фраз, список минус-слов, 2 варианта объявлений и прогноз кликов."
+      },
+      {
+        id: 16,
+        title: "HubSpot Reporting Certification",
+        provider: "HubSpot Academy",
+        category: "Аналитика, реклама и AI",
+        url: "https://academy.hubspot.com/courses/hubspot-reporting",
+        shortDesc: "Как превращать сухие данные маркетинга и продаж в понятные дашборды и отчёты для бизнеса.",
+        fullDesc: "Курс развивает важное преимущество джуниор-маркетолога — умение визуализировать данные и объяснять руководству, что работает, а что требует доработки.",
+        topics: [
+          "Выбор метрик под бизнес-вопросы команды",
+          "Принципы визуализации маркетинговых данных",
+          "Построение отчётов по воронке и атрибуции",
+          "Дата-сторителлинг при презентации результатов"
+        ],
+        portfolioIdea: "Сделай макет ежемесячного маркетингового дашборда (в Google Sheets, Looker Studio или Figma) с ключевыми метриками трафика и лидов."
+      },
+      {
+        id: 17,
+        title: "AI Search Operating System",
+        provider: "Semrush Academy",
+        category: "Аналитика, реклама и AI",
+        url: "https://www.semrush.com/academy/",
+        shortDesc: "Актуальный курс о том, как меняется поиск под влиянием ИИ (AI Overviews, LLM) и как брендам оставаться видимыми.",
+        fullDesc: "Современное направление GEO / AI-поиска: курс объясняет, как нейросети и поисковые ответы выбирают бренды и источники, и как адаптировать контент-стратегию под новую реальность.",
+        topics: [
+          "Трансформация традиционного SEO в эпоху AI-ответов",
+          "Как языковые модели оценивают авторитетность бренда",
+          "Структурирование контента для цитирования в AI-поиске",
+          "Мониторинг упоминаний бренда в нейропоиске"
+        ],
+        portfolioIdea: "Протестируй 5–7 запросов по выбранной нише в ChatGPT/Perplexity/поисковиках и сделай мини-исследование: какие бренды цитируются и почему."
+      },
+      {
+        id: 18,
+        title: "AI for Marketing Course",
+        provider: "Simplilearn",
+        category: "Аналитика, реклама и AI",
+        url: "https://www.simplilearn.com/free-ai-for-marketing-course-online",
+        shortDesc: "Практическое применение нейросетей в маркетинге: генерация гипотез, персонализация, контент и автоматизация.",
+        fullDesc: "Курс показывает, как использовать инструменты искусственного интеллекта как умного ассистента маркетолога — для ускорения исследований аудитории, создания креативов и анализа данных.",
+        topics: [
+          "Инструменты генеративного ИИ для текстов и визуалов",
+          "Промпт-инжиниринг под маркетинговые задачи",
+          "Автоматизация рутины и персонализация коммуникаций",
+          "Этика, фактчекинг и ограничения использования AI"
+        ],
+        portfolioIdea: "Собери мини-плейбук из 8–10 проверенных промптов для маркетолога (исследование ЦА, генерация идей для Reels, рерайт УТП) с примерами результатов."
+      }
+    ];
+
+    const TABS = [
+      { id: "all", label: "Все курсы" },
+      { id: "Стратегия и основы", label: "Стратегия и основы" },
+      { id: "SEO, контент и соцсети", label: "SEO, контент и соцсети" },
+      { id: "Аналитика, реклама и AI", label: "Аналитика, реклама и AI" },
+      { id: "notes", label: "Мои конспекты" }
+    ];
+
+    const NOTE_TEMPLATES = {
+      insights: "📌 Главные инсайты:\n• \n• \n",
+      terms: "📖 Ключевые термины и формулы:\n• \n• \n",
+      portfolio: "💼 Вывод для портфолио:\n• Как применю на практике: \n"
+    };
+
+    const STORAGE_KEY = "marketing_tracker_completed_v1";
+    const NOTES_KEY = "marketing_tracker_notes_v1";
+
+    let completedIds = new Set();
+    // courseNotes[id] = { text: string, caseLink: string, updatedAt: number }
+    let courseNotes = {};
+    let activeTab = "all";
+    let notesSearch = "";
+    let notesFilter = "with-notes"; // "with-notes" | "all-courses"
+    let activeModalCourseId = null;
+    let confirmAction = null;
+    let toastTimer = null;
+    let saveIndicatorTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function hasCourseNote(courseId) {
+      const entry = courseNotes[courseId];
+      if (!entry) return false;
+      return Boolean((entry.text && entry.text.trim()) || (entry.caseLink && entry.caseLink.trim()));
+    }
+
+    function getNotesCount() {
+      return COURSES.filter(c => hasCourseNote(c.id)).length;
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "—";
+      try {
+        return new Intl.DateTimeFormat("ru-RU", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(new Date(ts));
+      } catch {
+        return "недавно";
+      }
+    }
+
+    // Безопасная загрузка и мягкая миграция данных из localStorage
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            completedIds = new Set(parsed.filter(id => COURSES.some(c => c.id === id)));
+          }
+        }
+        const savedNotes = localStorage.getItem(NOTES_KEY);
+        if (savedNotes) {
+          const parsedNotes = JSON.parse(savedNotes);
+          if (parsedNotes && typeof parsedNotes === "object") {
+            Object.entries(parsedNotes).forEach(([key, val]) => {
+              const id = Number(key);
+              if (!COURSES.some(c => c.id === id)) return;
+              if (typeof val === "string") {
+                if (val.trim()) {
+                  courseNotes[id] = { text: val, caseLink: "", updatedAt: Date.now() };
+                }
+              } else if (val && typeof val === "object") {
+                const text = typeof val.text === "string" ? val.text : "";
+                const caseLink = typeof val.caseLink === "string" ? val.caseLink : "";
+                const updatedAt = typeof val.updatedAt === "number" ? val.updatedAt : Date.now();
+                if (text.trim() || caseLink.trim()) {
+                  courseNotes[id] = { text, caseLink, updatedAt };
+                }
+              }
+            });
+          }
+        }
+      } catch (err) {
+        console.warn("Не удалось прочитать localStorage:", err);
+      }
+    }
+
+    function saveCompleted() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedIds]));
+      } catch (err) {
+        console.warn("Не удалось сохранить прогресс в localStorage:", err);
+      }
+    }
+
+    function saveNotes() {
+      try {
+        localStorage.setItem(NOTES_KEY, JSON.stringify(courseNotes));
+      } catch (err) {
+        console.warn("Не удалось сохранить конспекты в localStorage:", err);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+    function getCategoryStats(categoryId) {
+      const list = categoryId === "all"
+        ? COURSES
+        : COURSES.filter(c => c.category === categoryId);
+      const done = list.filter(c => completedIds.has(c.id)).length;
+      return { done, total: list.length };
+    }
+
+    function updateProgressUI() {
+      const total = COURSES.length;
+      const done = completedIds.size;
+      const percent = Math.round((done / total) * 100);
+
+      document.getElementById("completedCount").textContent = done;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("progressPercent").textContent = `${percent}%`;
+      document.getElementById("progressFill").style.width = `${percent}%`;
+      document.getElementById("progressTrack").setAttribute("aria-valuenow", percent);
+
+      const miniStatsEl = document.getElementById("miniStats");
+      const trackCategories = TABS.filter(t => t.id !== "all" && t.id !== "notes");
+      miniStatsEl.innerHTML = trackCategories.map(cat => {
+        const stats = getCategoryStats(cat.id);
+        const pct = Math.round((stats.done / stats.total) * 100);
+        return `
+          <div class="mini-stat">
+            <div class="mini-stat-top">
+              <span>${cat.label}</span>
+              <span class="mini-stat-num tabular">${stats.done}/${stats.total}</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("tabsContainer");
+      const notesCount = getNotesCount();
+
+      container.innerHTML = TABS.map(tab => {
+        const isActive = activeTab === tab.id;
+        if (tab.id === "notes") {
+          return `
+            <button
+              type="button"
+              class="tab-btn notes-tab ${isActive ? "active" : ""}"
+              data-tab="notes"
+              aria-pressed="${isActive}"
+            >
+              <span>✎ ${tab.label}</span>
+              <span class="tab-badge tabular">(${notesCount})</span>
+            </button>
+          `;
+        }
+        const stats = getCategoryStats(tab.id);
+        return `
+          <button
+            type="button"
+            class="tab-btn ${isActive ? "active" : ""}"
+            data-tab="${tab.id}"
+            aria-pressed="${isActive}"
+          >
+            <span>${tab.label}</span>
+            <span class="tab-badge tabular">${stats.done}/${stats.total}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderMainView() {
+      const coursesGrid = document.getElementById("coursesGrid");
+      const notesHub = document.getElementById("notesHub");
+
+      if (activeTab === "notes") {
+        coursesGrid.style.display = "none";
+        notesHub.style.display = "block";
+        renderNotesHub();
+      } else {
+        notesHub.style.display = "none";
+        coursesGrid.style.display = "grid";
+        renderCourses();
+      }
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById("coursesGrid");
+      const filtered = activeTab === "all"
+        ? COURSES
+        : COURSES.filter(c => c.category === activeTab);
+
+      grid.innerHTML = filtered.map((course, idx) => {
+        const isDone = completedIds.has(course.id);
+        const hasNote = hasCourseNote(course.id);
+        return `
+          <article class="course-card ${isDone ? "completed" : ""}" style="animation-delay: ${Math.min(idx * 25, 220)}ms">
+            <div>
+              <div class="card-top">
+                <div class="card-badges">
+                  <span class="category-pill">${course.category}</span>
+                  ${hasNote ? `<span class="note-indicator-pill" title="У этого курса есть конспект">Есть конспект ✎</span>` : ""}
+                </div>
+                <button
+                  type="button"
+                  class="check-btn"
+                  data-action="toggle"
+                  data-id="${course.id}"
+                  aria-pressed="${isDone}"
+                  title="${isDone ? "Снять отметку" : "Отметить как пройденный"}"
+                >
+                  <span class="check-box">${isDone ? "✓" : ""}</span>
+                  <span>${isDone ? "Пройдено" : "Отметить"}</span>
+                </button>
+              </div>
+              <div class="provider-name">
+                <span class="provider-dot"></span>
+                <span>${course.provider}</span>
+              </div>
+              <h3 class="course-title">${course.title}</h3>
+              <p class="course-desc">${course.shortDesc}</p>
+            </div>
+
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn-details"
+                data-action="details"
+                data-id="${course.id}"
+              >
+                Подробнее
+              </button>
+              <button
+                type="button"
+                class="btn-note-card ${hasNote ? "has-note" : ""}"
+                data-action="note"
+                data-id="${course.id}"
+              >
+                ${hasNote ? "Конспект ✎" : "Конспект"}
+              </button>
+              <a
+                href="${course.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-link"
+              >
+                На сайт курса ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderNotesHub() {
+      const hub = document.getElementById("notesHub");
+      const totalNotesCount = getNotesCount();
+
+      hub.innerHTML = `
+        <div class="notes-toolbar">
+          <div class="notes-search-group">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input
+                type="search"
+                id="notesSearchInput"
+                class="search-input"
+                placeholder="Поиск по тексту конспектов и названиям курсов..."
+                value="${escapeHtml(notesSearch)}"
+              />
+            </div>
+
+            <div class="notes-filter-pills" role="group" aria-label="Фильтр конспектов">
+              <button
+                type="button"
+                class="filter-pill-btn ${notesFilter === "with-notes" ? "active" : ""}"
+                data-notes-filter="with-notes"
+              >
+                Только с заметками (${totalNotesCount})
+              </button>
+              <button
+                type="button"
+                class="filter-pill-btn ${notesFilter === "all-courses" ? "active" : ""}"
+                data-notes-filter="all-courses"
+              >
+                Все конспекты (18)
+              </button>
+            </div>
+          </div>
+
+          <div class="export-group">
+            <button type="button" class="btn-export" id="exportMdBtn" title="Скачать конспекты в Markdown">
+              ⬇ Экспорт .md
+            </button>
+            <button type="button" class="btn-export secondary" id="exportTxtBtn" title="Скачать конспекты в обычном тексте">
+              ⬇ Экспорт .txt
+            </button>
+          </div>
+        </div>
+
+        <div id="notesListContainer"></div>
+      `;
+
+      renderNotesList();
+    }
+
+    function renderNotesList() {
+      const container = document.getElementById("notesListContainer");
+      if (!container) return;
+
+      const query = notesSearch.trim().toLowerCase();
+      let list = COURSES.filter(course => {
+        const hasNote = hasCourseNote(course.id);
+        if (notesFilter === "with-notes" && !hasNote) return false;
+
+        if (!query) return true;
+        const entry = courseNotes[course.id] || {};
+        const haystack = [
+          course.title,
+          course.provider,
+          course.category,
+          entry.text || "",
+          entry.caseLink || ""
+        ].join(" ").toLowerCase();
+        return haystack.includes(query);
+      });
+
+      // Сортируем: сначала недавно обновлённые конспекты, затем остальные по id
+      list.sort((a, b) => {
+        const aTime = courseNotes[a.id]?.updatedAt || 0;
+        const bTime = courseNotes[b.id]?.updatedAt || 0;
+        if (aTime !== bTime) return bTime - aTime;
+        return a.id - b.id;
+      });
+
+      if (list.length === 0) {
+        const totalNotesCount = getNotesCount();
+        if (totalNotesCount === 0 && notesFilter === "with-notes" && !query) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">✎</div>
+              <h2 class="empty-title">Здесь будут жить твои конспекты</h2>
+              <p class="empty-desc">
+                Пока нет ни одной записи. Выбери любой курс, фиксируй ключевые термины, формулы и идеи для кейсов — и всё соберётся в единую базу знаний для портфолио.
+              </p>
+              <div class="empty-actions">
+                <button type="button" class="btn-empty-primary" id="pickFirstCourseBtn">
+                  Выбрать курс для первой записи
+                </button>
+                <button type="button" class="btn-empty-secondary" id="showAllNoteSlotsBtn">
+                  Показать все 18 курсов
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🔍</div>
+              <h2 class="empty-title">По этому запросу конспектов не найдено</h2>
+              <p class="empty-desc">
+                Попробуй изменить поисковый запрос или переключить фильтр на «Все конспекты (18)».
+              </p>
+              <div class="empty-actions">
+                <button type="button" class="btn-empty-secondary" id="resetSearchFilterBtn">
+                  Сбросить поиск
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="notes-grid">
+          ${list.map((course, idx) => {
+            const entry = courseNotes[course.id];
+            const hasNote = hasCourseNote(course.id);
+            const noteText = entry?.text?.trim() || "";
+            const caseLink = entry?.caseLink?.trim() || "";
+            const dateStr = entry?.updatedAt ? formatDateTime(entry.updatedAt) : "Нет записей";
+
+            return `
+              <article class="note-card ${hasNote ? "" : "is-empty-slot"}" style="animation-delay: ${Math.min(idx * 25, 200)}ms">
+                <div>
+                  <div class="note-card-head">
+                    <div class="card-badges">
+                      <span class="category-pill">${course.category}</span>
+                      ${completedIds.has(course.id) ? `<span class="note-indicator-pill">Пройдено ✓</span>` : ""}
+                    </div>
+                    <span class="note-date tabular">${hasNote ? `Изменено: ${dateStr}` : "Пусто"}</span>
+                  </div>
+
+                  <div class="provider-name">
+                    <span class="provider-dot"></span>
+                    <span>${course.provider}</span>
+                  </div>
+                  <h3 class="course-title" style="margin-bottom: 4px;">${course.title}</h3>
+
+                  ${noteText
+                    ? `<div class="note-preview">${escapeHtml(noteText)}</div>`
+                    : `<div class="note-preview empty-preview">${
+                        caseLink
+                          ? "Основной текст конспекта пока не добавлен, но указана идея кейса ниже."
+                          : "Конспект пока не заполнен — нажми «Редактировать», чтобы добавить первые тезисы."
+                      }</div>`
+                  }
+
+                  ${caseLink
+                    ? `<div class="note-case-chip"><strong>Кейс для портфолио:</strong> ${escapeHtml(caseLink)}</div>`
+                    : ""
+                  }
+                </div>
+
+                <div class="note-card-actions">
+                  <button
+                    type="button"
+                    class="btn-edit-note"
+                    data-note-action="edit"
+                    data-id="${course.id}"
+                  >
+                    ${hasNote ? "Редактировать" : "Написать конспект"}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-clear-note"
+                    data-note-action="clear"
+                    data-id="${course.id}"
+                    ${hasNote ? "" : "disabled"}
+                  >
+                    Очистить
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function exportNotes(format) {
+      const coursesWithNotes = COURSES.filter(c => hasCourseNote(c.id));
+      if (coursesWithNotes.length === 0) {
+        showToast("Пока нет ни одного конспекта для экспорта");
+        return;
+      }
+
+      const now = new Date();
+      const dateStamp = now.toISOString().slice(0, 10);
+      const humanDate = formatDateTime(now.getTime());
+      let content = "";
+
+      if (format === "md") {
+        content += `# Marketing Tracker // Portfolio Hub — Мои конспекты\n\n`;
+        content += `- Дата экспорта: ${humanDate}\n`;
+        content += `- Прогресс обучения: ${completedIds.size} из ${COURSES.length} курсов\n`;
+        content += `- Заполнено конспектов: ${coursesWithNotes.length}\n\n---\n\n`;
+
+        coursesWithNotes.forEach(course => {
+          const entry = courseNotes[course.id];
+          const status = completedIds.has(course.id) ? "Пройден ✓" : "В процессе";
+          content += `## ${course.title}\n`;
+          content += `- **Провайдер:** ${course.provider}\n`;
+          content += `- **Направление:** ${course.category}\n`;
+          content += `- **Статус:** ${status}\n`;
+          content += `- **Ссылка:** ${course.url}\n`;
+          content += `- **Обновлено:** ${formatDateTime(entry.updatedAt)}\n\n`;
+          if (entry.text && entry.text.trim()) {
+            content += `${entry.text.trim()}\n\n`;
+          }
+          if (entry.caseLink && entry.caseLink.trim()) {
+            content += `> **Идея / ссылка на кейс для портфолио:** ${entry.caseLink.trim()}\n\n`;
+          }
+          content += `---\n\n`;
+        });
+      } else {
+        content += `MARKETING TRACKER // PORTFOLIO HUB — МОИ КОНСПЕКТЫ\n`;
+        content += `Дата экспорта: ${humanDate}\n`;
+        content += `Прогресс обучения: ${completedIds.size} из ${COURSES.length} курсов\n`;
+        content += `Заполнено конспектов: ${coursesWithNotes.length}\n`;
+        content += `====================================================\n\n`;
+
+        coursesWithNotes.forEach((course, i) => {
+          const entry = courseNotes[course.id];
+          const status = completedIds.has(course.id) ? "Пройден" : "В процессе";
+          content += `${i + 1}. ${course.title}\n`;
+          content += `Провайдер: ${course.provider} | Направление: ${course.category}\n`;
+          content += `Статус: ${status} | Обновлено: ${formatDateTime(entry.updatedAt)}\n`;
+          content += `Сайт: ${course.url}\n\n`;
+          if (entry.text && entry.text.trim()) {
+            content += `Конспект:\n${entry.text.trim()}\n\n`;
+          }
+          if (entry.caseLink && entry.caseLink.trim()) {
+            content += `Кейс для портфолио: ${entry.caseLink.trim()}\n\n`;
+          }
+          content += `----------------------------------------------------\n\n`;
+        });
+      }
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `marketing-notes-${dateStamp}.${format}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Конспекты выгружены в .${format} ✨`);
+    }
+
+    function toggleCourse(id) {
+      const wasDone = completedIds.has(id);
+      if (wasDone) {
+        completedIds.delete(id);
+        showToast("Отметка снята");
+      } else {
+        completedIds.add(id);
+        if (completedIds.size === COURSES.length) {
+          showToast("Вау! Все 18 курсов пройдены — портфолио готово ✨");
+        } else {
+          showToast("Курс пройден! +1 в копилку портфолио ✨");
+        }
+      }
+      saveCompleted();
+      updateProgressUI();
+      renderTabs();
+      renderMainView();
+
+      if (activeModalCourseId === id) {
+        updateModalToggleState(id);
+      }
+    }
+
+    function updateModalToggleState(id) {
+      const btn = document.getElementById("modalToggleBtn");
+      const isDone = completedIds.has(id);
+      btn.classList.toggle("is-done", isDone);
+      btn.innerHTML = isDone ? "Пройдено ✓ (нажми, чтобы снять)" : "Отметить как пройденный";
+    }
+
+    function openCourseModal(id, focusNote = false) {
+      const course = COURSES.find(c => c.id === id);
+      if (!course) return;
+      activeModalCourseId = id;
+
+      document.getElementById("modalCategory").textContent = course.category;
+      document.getElementById("modalProvider").textContent = course.provider;
+      document.getElementById("modalTitle").textContent = course.title;
+      document.getElementById("modalDesc").textContent = course.fullDesc;
+      document.getElementById("modalPortfolio").textContent = course.portfolioIdea;
+      document.getElementById("modalLink").href = course.url;
+
+      const topicsEl = document.getElementById("modalTopics");
+      topicsEl.innerHTML = course.topics.map(t => `<li>${t}</li>`).join("");
+
+      const entry = courseNotes[id] || { text: "", caseLink: "" };
+      const noteInput = document.getElementById("modalNote");
+      const caseInput = document.getElementById("modalCaseInput");
+      noteInput.value = entry.text || "";
+      caseInput.value = entry.caseLink || "";
+
+      const statusEl = document.getElementById("saveStatus");
+      statusEl.textContent = hasCourseNote(id)
+        ? `Сохранено автоматически ✓`
+        : `Готово к записи`;
+
+      updateModalToggleState(id);
+
+      document.getElementById("courseModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      if (focusNote) {
+        setTimeout(() => {
+          document.getElementById("modalNoteSection").scrollIntoView({ behavior: "smooth", block: "center" });
+          noteInput.focus();
+          const len = noteInput.value.length;
+          noteInput.setSelectionRange(len, len);
+        }, 140);
+      }
+    }
+
+    function closeCourseModal() {
+      document.getElementById("courseModal").classList.remove("open");
+      activeModalCourseId = null;
+      document.body.style.overflow = "";
+    }
+
+    function persistModalNoteFields() {
+      if (activeModalCourseId === null) return;
+      const text = document.getElementById("modalNote").value;
+      const caseLink = document.getElementById("modalCaseInput").value;
+      const statusEl = document.getElementById("saveStatus");
+
+      statusEl.textContent = "Сохраняю...";
+
+      if (text.trim() || caseLink.trim()) {
+        courseNotes[activeModalCourseId] = {
+          text,
+          caseLink,
+          updatedAt: Date.now()
+        };
+      } else {
+        delete courseNotes[activeModalCourseId];
+      }
+
+      saveNotes();
+      renderTabs();
+      renderMainView();
+
+      clearTimeout(saveIndicatorTimer);
+      saveIndicatorTimer = setTimeout(() => {
+        statusEl.textContent = hasCourseNote(activeModalCourseId)
+          ? "Сохранено автоматически ✓"
+          : "Конспект пуст";
+      }, 220);
+    }
+
+    function insertTemplate(templateKey) {
+      const textarea = document.getElementById("modalNote");
+      const snippet = NOTE_TEMPLATES[templateKey];
+      if (!snippet) return;
+
+      const start = textarea.selectionStart ?? textarea.value.length;
+      const end = textarea.selectionEnd ?? textarea.value.length;
+      const before = textarea.value.slice(0, start);
+      const after = textarea.value.slice(end);
+      const prefixNewline = before.length > 0 && !before.endsWith("\n") ? "\n\n" : "";
+
+      textarea.value = before + prefixNewline + snippet + after;
+      const newCursorPos = (before + prefixNewline + snippet).length;
+      textarea.focus();
+      textarea.setSelectionRange(newCursorPos, newCursorPos);
+      persistModalNoteFields();
+    }
+
+    function openConfirmModal({ title, desc, showNotesCheckbox = false, confirmText = "Подтвердить", onAccept }) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmDesc").textContent = desc;
+      document.getElementById("acceptConfirmBtn").textContent = confirmText;
+
+      const cbWrap = document.getElementById("confirmCheckboxWrap");
+      const cb = document.getElementById("confirmAlsoDeleteNotes");
+      cb.checked = false;
+      cbWrap.style.display = showNotesCheckbox ? "inline-flex" : "none";
+
+      confirmAction = onAccept;
+      document.getElementById("confirmModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+      confirmAction = null;
+      document.body.style.overflow = "";
+    }
+
+    // Делегирование событий: Вкладки
+    document.getElementById("tabsContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      renderTabs();
+      renderMainView();
+    });
+
+    // Делегирование событий: Карточки курсов
+    document.getElementById("coursesGrid").addEventListener("click", (e) => {
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      const id = Number(actionBtn.dataset.id);
+      if (actionBtn.dataset.action === "toggle") {
+        toggleCourse(id);
+      } else if (actionBtn.dataset.action === "details") {
+        openCourseModal(id, false);
+      } else if (actionBtn.dataset.action === "note") {
+        openCourseModal(id, true);
+      }
+    });
+
+    // Делегирование событий: Раздел «Мои конспекты»
+    const notesHubEl = document.getElementById("notesHub");
+    notesHubEl.addEventListener("input", (e) => {
+      if (e.target.id === "notesSearchInput") {
+        notesSearch = e.target.value;
+        renderNotesList();
+      }
+    });
+
+    notesHubEl.addEventListener("click", (e) => {
+      const filterBtn = e.target.closest("[data-notes-filter]");
+      if (filterBtn) {
+        notesFilter = filterBtn.dataset.notesFilter;
+        renderNotesHub();
+        return;
+      }
+
+      if (e.target.id === "exportMdBtn") {
+        exportNotes("md");
+        return;
+      }
+      if (e.target.id === "exportTxtBtn") {
+        exportNotes("txt");
+        return;
+      }
+
+      if (e.target.id === "pickFirstCourseBtn") {
+        activeTab = "all";
+        renderTabs();
+        renderMainView();
+        showToast("Выбери курс и нажми «Конспект» ✎");
+        return;
+      }
+      if (e.target.id === "showAllNoteSlotsBtn") {
+        notesFilter = "all-courses";
+        renderNotesHub();
+        return;
+      }
+      if (e.target.id === "resetSearchFilterBtn") {
+        notesSearch = "";
+        notesFilter = "all-courses";
+        renderNotesHub();
+        return;
+      }
+
+      const noteActionBtn = e.target.closest("[data-note-action]");
+      if (!noteActionBtn) return;
+      const id = Number(noteActionBtn.dataset.id);
+
+      if (noteActionBtn.dataset.noteAction === "edit") {
+        openCourseModal(id, true);
+      } else if (noteActionBtn.dataset.noteAction === "clear") {
+        const course = COURSES.find(c => c.id === id);
+        openConfirmModal({
+          title: "Очистить конспект?",
+          desc: `Текст конспекта и ссылка на кейс по курсу «${course?.title || ""}» будут удалены.`,
+          showNotesCheckbox: false,
+          confirmText: "Да, очистить",
+          onAccept: () => {
+            delete courseNotes[id];
+            saveNotes();
+            renderTabs();
+            renderNotesHub();
+            showToast("Конспект очищен");
+          }
+        });
+      }
+    });
+
+    // События модального окна курса
+    document.getElementById("closeModalBtn").addEventListener("click", closeCourseModal);
+
+    document.getElementById("courseModal").addEventListener("click", (e) => {
+      if (e.target.id === "courseModal") closeCourseModal();
+    });
+
+    document.getElementById("modalToggleBtn").addEventListener("click", () => {
+      if (activeModalCourseId !== null) {
+        toggleCourse(activeModalCourseId);
+      }
+    });
+
+    document.getElementById("modalNote").addEventListener("input", persistModalNoteFields);
+    document.getElementById("modalCaseInput").addEventListener("input", persistModalNoteFields);
+
+    document.querySelector(".template-chips").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-template]");
+      if (!chip) return;
+      insertTemplate(chip.dataset.template);
+    });
+
+    // Сброс прогресса с безопасным сохранением конспектов по умолчанию
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const hasNotes = getNotesCount() > 0;
+      if (completedIds.size === 0 && !hasNotes) {
+        showToast("Прогресс пока пуст — сбрасывать нечего");
+        return;
+      }
+      if (completedIds.size === 0 && hasNotes) {
+        showToast("Галочки прогресса уже сняты (конспекты сохранены)");
+        return;
+      }
+
+      openConfirmModal({
+        title: "Сбросить прогресс курсов?",
+        desc: "Все отметки о прохождении 18 курсов будут сняты. Написанные конспекты по умолчанию сохранятся.",
+        showNotesCheckbox: hasNotes,
+        confirmText: "Сбросить прогресс",
+        onAccept: () => {
+          const alsoDeleteNotes = document.getElementById("confirmAlsoDeleteNotes").checked;
+          completedIds.clear();
+          saveCompleted();
+
+          if (alsoDeleteNotes) {
+            courseNotes = {};
+            saveNotes();
+          }
+
+          updateProgressUI();
+          renderTabs();
+          renderMainView();
+          showToast(alsoDeleteNotes ? "Прогресс и конспекты сброшены" : "Прогресс сброшен, конспекты сохранены ✓");
+        }
+      });
+    });
+
+    document.getElementById("cancelConfirmBtn").addEventListener("click", closeConfirmModal);
+
+    document.getElementById("acceptConfirmBtn").addEventListener("click", () => {
+      if (typeof confirmAction === "function") {
+        confirmAction();
+      }
+      closeConfirmModal();
+    });
+
+    document.getElementById("confirmModal").addEventListener("click", (e) => {
+      if (e.target.id === "confirmModal") closeConfirmModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCourseModal();
+        closeConfirmModal();
+      }
+    });
+
+    // Инициализация
+    loadState();
+    updateProgressUI();
+    renderTabs();
+    renderMainView();
+  </script>
+</body>
+</html>
